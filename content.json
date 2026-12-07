@@ -555,16 +555,16 @@
       "on_date": null
     },
     {
-      "updated_at": "2026-10-26T00:00:00.000Z",
+      "updated_at": "2026-12-07T17:29:55.759Z",
       "id": "isha-base",
       "mosque_id": "azzaituna",
       "prayer": "isha",
-      "rule_type": "offset",
-      "minutes": 5,
+      "rule_type": "fixed",
+      "minutes": null,
       "round": null,
       "not_before": null,
       "not_after": null,
-      "fixed_time": null,
+      "fixed_time": "19:30",
       "season_from": null,
       "season_to": null,
       "on_date": null
