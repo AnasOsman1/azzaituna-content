@@ -136,21 +136,6 @@
       "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/conference-names-of-allah.jpg",
       "image_width": 1080,
       "image_height": 1526
-    },
-    {
-      "updated_at": "2026-10-26T00:00:00.000Z",
-      "id": "welcome",
-      "mosque_id": "azzaituna",
-      "title_ar": "مرحبًا بكم في تطبيق الزيتونة",
-      "title_it": "Benvenuti nell'app Azzaituna",
-      "title_en": "Welcome to the Azzaituna app",
-      "body_ar": "تابعوا مواقيت الصلاة والدروس وإعلانات المسجد من مكان واحد.",
-      "body_it": "Consultate orari delle preghiere, lezioni e avvisi della moschea in un unico luogo.",
-      "body_en": "Find prayer times, lessons, and mosque announcements in one place.",
-      "priority": "normal",
-      "starts_at": "2026-08-01T00:00:00.000Z",
-      "expires_at": null,
-      "published_at": "2026-08-01T00:00:00.000Z"
     }
   ],
   "adhkar": [
