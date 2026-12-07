@@ -46,16 +46,16 @@
       "sort": 2
     },
     {
-      "updated_at": "2026-11-01T14:46:55.000Z",
+      "updated_at": "2026-12-07T18:29:31.113Z",
       "id": "school-saturday-evening",
       "mosque_id": "azzaituna",
       "kind": "school",
       "topic_ar": "مدرسة الزيتونة",
       "topic_it": "Scuola Azzaituna",
-      "topic_en": "Azzaituna School",
-      "detail_ar": "الحصة المسائية",
-      "detail_it": "Sessione del pomeriggio",
-      "detail_en": "Afternoon session",
+      "topic_en": "Via delle Ghiaie 22/2, Trento",
+      "detail_ar": "الحصة المسائية، المستويات: الثاني والثالث",
+      "detail_it": "Pomeriggio, classi: Seconda e Terza",
+      "detail_en": "الحصة المسائية، المستويات: الثاني والثالث",
       "starts_at": null,
       "weekly_days": [
         6
