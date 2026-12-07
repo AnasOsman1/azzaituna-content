@@ -25,16 +25,16 @@
       "sort": 1
     },
     {
-      "updated_at": "2026-11-01T14:46:55.000Z",
+      "updated_at": "2026-12-07T18:25:17.466Z",
       "id": "school-saturday-morning",
       "mosque_id": "azzaituna",
       "kind": "school",
       "topic_ar": "مدرسة الزيتونة",
       "topic_it": "Scuola Azzaituna",
       "topic_en": "Azzaituna School",
-      "detail_ar": "الحصة الصباحية",
-      "detail_it": "Sessione del mattino",
-      "detail_en": "Morning session",
+      "detail_ar": "الحصة الصباحية، المستويات: الأول والخامس",
+      "detail_it": "Mattina, classi: prima e quinta",
+      "detail_en": "الحصة الصباحية، المستويات: الأول والخامس",
       "starts_at": null,
       "weekly_days": [
         6
