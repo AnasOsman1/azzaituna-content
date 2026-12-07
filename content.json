@@ -495,16 +495,16 @@
   ],
   "iqamahRules": [
     {
-      "updated_at": "2026-11-09T00:00:00.000Z",
+      "updated_at": "2026-12-07T17:30:18.468Z",
       "id": "fajr-base",
       "mosque_id": "azzaituna",
       "prayer": "fajr",
-      "rule_type": "fixed",
-      "minutes": null,
+      "rule_type": "offset",
+      "minutes": 30,
       "round": null,
       "not_before": null,
       "not_after": null,
-      "fixed_time": "06:00",
+      "fixed_time": null,
       "season_from": null,
       "season_to": null,
       "on_date": null
