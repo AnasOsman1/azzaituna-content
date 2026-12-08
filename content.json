@@ -651,11 +651,11 @@
   ],
   "jumuahSessions": [
     {
-      "updated_at": "2026-10-26T00:00:00.000Z",
+      "updated_at": "2026-12-08T00:34:56.225Z",
       "id": "jumuah-1",
       "mosque_id": "azzaituna",
       "khutbah": "12:45",
-      "iqamah": "13:05",
+      "iqamah": "13:10",
       "sort": 1
     }
   ]
