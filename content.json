@@ -65,6 +65,21 @@
       "until": "16:00",
       "announcement_id": "winter-class-schedule",
       "sort": 3
+    },
+    {
+      "updated_at": "2026-12-08T00:19:38.418Z",
+      "id": "saturday-seminar",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "ندوة السبت",
+      "topic_it": "Seminario (Dars) del Sabato",
+      "topic_en": "Saturday seminar",
+      "starts_at": null,
+      "weekly_days": [
+        6
+      ],
+      "after_prayer": "isha",
+      "sort": 4
     }
   ],
   "announcements": [
