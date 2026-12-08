@@ -80,6 +80,21 @@
       ],
       "after_prayer": "isha",
       "sort": 4
+    },
+    {
+      "updated_at": "2026-12-08T00:22:07.813Z",
+      "id": "interpretation-of-the-quran",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "تفسير",
+      "topic_it": "Interpretazione del Corano (Tafsir)",
+      "topic_en": "Interpretation of the Quran",
+      "starts_at": null,
+      "weekly_days": [
+        0
+      ],
+      "after_prayer": "isha",
+      "sort": 5
     }
   ],
   "announcements": [
