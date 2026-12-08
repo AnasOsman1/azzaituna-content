@@ -140,6 +140,25 @@
       ],
       "after_prayer": "isha",
       "sort": 8
+    },
+    {
+      "updated_at": "2026-12-08T00:30:27.739Z",
+      "id": "riyad-as-salihin",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "رياض الصالحين",
+      "topic_it": "Riyad as-Salihin",
+      "topic_en": "Riyad as-Salihin",
+      "starts_at": null,
+      "weekly_days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "after_prayer": "asr",
+      "sort": 9
     }
   ],
   "announcements": [
