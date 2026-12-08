@@ -125,6 +125,21 @@
       ],
       "after_prayer": "isha",
       "sort": 7
+    },
+    {
+      "updated_at": "2026-12-08T00:27:29.011Z",
+      "id": "quranic-rule",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "قاعدة قرآنية",
+      "topic_it": "regola coranica",
+      "topic_en": "Quranic rule",
+      "starts_at": null,
+      "weekly_days": [
+        4
+      ],
+      "after_prayer": "isha",
+      "sort": 8
     }
   ],
   "announcements": [
