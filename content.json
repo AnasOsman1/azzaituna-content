@@ -95,6 +95,21 @@
       ],
       "after_prayer": "isha",
       "sort": 5
+    },
+    {
+      "updated_at": "2026-12-08T00:24:01.473Z",
+      "id": "jurisprudence",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "فقه",
+      "topic_it": "Giurisprudenza (Fiqh)",
+      "topic_en": "jurisprudence",
+      "starts_at": null,
+      "weekly_days": [
+        2
+      ],
+      "after_prayer": "isha",
+      "sort": 6
     }
   ],
   "announcements": [
