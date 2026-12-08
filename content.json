@@ -110,6 +110,21 @@
       ],
       "after_prayer": "isha",
       "sort": 6
+    },
+    {
+      "updated_at": "2026-12-08T00:25:58.759Z",
+      "id": "sunnah-of-imam-al-baghawi",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "السنة للإمام البغوي",
+      "topic_it": "Sunnah dell'Imam al-Baghawi",
+      "topic_en": "Sunnah of Imam al-Baghawi",
+      "starts_at": null,
+      "weekly_days": [
+        3
+      ],
+      "after_prayer": "isha",
+      "sort": 7
     }
   ],
   "announcements": [
