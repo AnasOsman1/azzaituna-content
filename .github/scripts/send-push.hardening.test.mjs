@@ -19,6 +19,8 @@ import {
   sendMessage,
   TITLE_MAX_CHARS,
   waitForContent,
+  publishWaiter,
+  PUBLISH_SETTLE_MS,
   writeLedger,
 } from './send-push.mjs';
 
@@ -277,6 +279,31 @@ test('dry run never waits and never sends', async () => {
   await run({ current: { announcements: [ann('a', { published_at: RECENT })] }, now: NOW, dryRun: true, fetchImpl: f, log: quiet, waitForPublish: async () => { waited = true; } });
   assert.equal(waited, false);
   assert.equal(f.calls.length, 0);
+});
+
+test('before sending, waits 5 minutes for every server\'s older copy of the file to run out, then checks the public file', async () => {
+  assert.equal(PUBLISH_SETTLE_MS, 5 * 60 * 1000);
+  const order = [];
+  const lines = [];
+  const wait = publishWaiter({
+    url: 'https://example.test/content.json',
+    sleep: async (ms) => { order.push(`sleep:${ms}`); },
+    log: (l) => lines.push(l),
+    poll: async (ids, opts) => { order.push(`check:${ids.join(',')}:${opts.rules.map((r) => r.id).join(',')}:${opts.url}:${opts.timeoutMs}`); return true; },
+  });
+  assert.equal(await wait(['a'], [{ id: 'fajr-base', hash: 'h' }]), true);
+  assert.deepEqual(order, ['sleep:300000', 'check:a:fajr-base:https://example.test/content.json:360000']);
+  assert.match(lines.join('\n'), /300 s/);
+});
+
+test('the fixed wait and the check of the public file can each be turned off', async () => {
+  const order = [];
+  const parts = { sleep: async (ms) => { order.push(`sleep:${ms}`); }, log: quiet, poll: async () => { order.push('check'); return false; } };
+  assert.equal(await publishWaiter({ ...parts, settleMs: 0 })(['a'], []), false);
+  assert.deepEqual(order, ['check']);
+  order.length = 0;
+  assert.equal(await publishWaiter({ ...parts, settleMs: 1000, waitMs: 0 })(['a'], []), true);
+  assert.deepEqual(order, ['sleep:1000']);
 });
 
 test('waitForContent polls until every id is listed', async () => {

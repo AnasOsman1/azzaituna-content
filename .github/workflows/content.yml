@@ -58,8 +58,8 @@ jobs:
     needs: validate
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    # Up to ~6 min waiting for the public content.json, plus sending.
-    timeout-minutes: 15
+    # 5 min fixed wait, then up to ~6 min waiting for the public content.json, plus sending.
+    timeout-minutes: 20
     # One sender at a time across ALL commits: the ledger is shared, so two runs must never
     # read it at the same time (re-runs and later pushes queue behind the running one).
     concurrency:
