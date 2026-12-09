@@ -18,9 +18,10 @@
 // the last value handled. With no iqamah key in the ledger yet, the rules at BEFORE_SHA are
 // recorded as handled first (or, without BEFORE_SHA, the current rules: nothing is sent).
 //
-// Before sending, the script waits (up to PUBLISH_WAIT_MS) until the public content.json that
-// the app downloads lists every id about to be sent (and every changed iqamah rule with its new
-// value), so a tap on the notification finds it.
+// Before sending, the script first waits PUBLISH_SETTLE_MS (5 minutes), then (up to
+// PUBLISH_WAIT_MS) until the public content.json that the app downloads lists every id about to
+// be sent (and every changed iqamah rule with its new value), so a tap on the notification finds
+// it. The fixed wait is what protects the phones: see publishWaiter.
 //
 // Dependency-free: Node >= 20 built-ins only (crypto for the RS256 JWT, global fetch).
 //
@@ -31,7 +32,8 @@
 //   FCM_SERVICE_ACCOUNT_JSON  service-account key JSON (required unless DRY_RUN=1)
 //   FCM_LEDGER_PATH           JSON file recording what has been sent (persisted by the workflow)
 //   CONTENT_RAW_URL           public content.json to wait for (default: the app's URL)
-//   PUBLISH_WAIT_MS           how long to wait for it (default 360000; 0 = do not wait)
+//   PUBLISH_SETTLE_MS         fixed wait before that check (default 300000; 0 = none)
+//   PUBLISH_WAIT_MS           how long to wait for it (default 360000; 0 = do not check)
 //   NOW                       optional ISO date-time overriding the clock (testing)
 
 import { createSign } from 'node:crypto';
@@ -62,6 +64,9 @@ export const LEDGER_KEEP_MS = 180 * 24 * 60 * 60 * 1000;
 export const ANNOUNCEMENT_TTL = '172800s';
 export const IQAMAH_TTL = '86400s';
 export const CONTENT_RAW_URL = 'https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/content.json';
+// raw.githubusercontent.com answers with "cache-control: max-age=300": each of its servers, and
+// each phone, may keep a copy of the file for this long.
+export const PUBLISH_SETTLE_MS = 5 * 60 * 1000;
 export const PUBLISH_WAIT_MS = 6 * 60 * 1000;
 export const PUBLISH_POLL_MS = 15 * 1000;
 export const FCM_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
@@ -311,6 +316,35 @@ export async function waitForContent(ids, {
   }
 }
 
+/**
+ * What `run` waits for before it sends: `settleMs` first, then waitForContent.
+ *
+ * The check alone does not protect a phone. raw.githubusercontent.com is many servers, each
+ * keeping its own copy of the file for 5 minutes, and this job reads from another one than the
+ * phones do. On 2026-12-09 the check passed at its first try, the notification went out 25 s
+ * after the commit, and the server the phones in Italy read from kept the older copy for another
+ * 3 minutes: a tap on the notification found no announcement. A query added to the address does
+ * not get past that copy (the servers leave it out of the file's identity), so the only cure
+ * from here is time: 5 minutes after the commit every copy made before it has run out, on the
+ * servers and on the phones. This job starts after the commit, so 5 minutes from here is enough.
+ */
+export function publishWaiter({
+  settleMs = PUBLISH_SETTLE_MS,
+  waitMs = PUBLISH_WAIT_MS,
+  url = CONTENT_RAW_URL,
+  sleep = delay,
+  log = console.log,
+  poll = waitForContent,
+} = {}) {
+  return async (ids, rules = []) => {
+    if (settleMs > 0) {
+      log(`Waiting ${Math.round(settleMs / 1000)} s before sending, so that every older copy of the public content.json has run out.`);
+      await sleep(settleMs);
+    }
+    return waitMs === 0 ? true : poll(ids, { url, timeoutMs: waitMs, rules });
+  };
+}
+
 // ---------------------------------------------------------------- sending
 
 /** POSTs one message; retries network errors, 429 and 5xx twice. Returns the FCM message name. */
@@ -555,6 +589,8 @@ async function main() {
 
   const waitMs = env.PUBLISH_WAIT_MS === undefined || env.PUBLISH_WAIT_MS === '' ? PUBLISH_WAIT_MS : Number(env.PUBLISH_WAIT_MS);
   if (!Number.isFinite(waitMs) || waitMs < 0) throw new Error('PUBLISH_WAIT_MS must be a number >= 0');
+  const settleMs = env.PUBLISH_SETTLE_MS === undefined || env.PUBLISH_SETTLE_MS === '' ? PUBLISH_SETTLE_MS : Number(env.PUBLISH_SETTLE_MS);
+  if (!Number.isFinite(settleMs) || settleMs < 0) throw new Error('PUBLISH_SETTLE_MS must be a number >= 0');
   const url = env.CONTENT_RAW_URL || CONTENT_RAW_URL;
 
   const result = await run({
@@ -568,7 +604,7 @@ async function main() {
     ledgerTimes: times,
     onSent: persist,
     onSeeded: persist,
-    waitForPublish: waitMs === 0 ? async () => true : (ids, rules) => waitForContent(ids, { url, timeoutMs: waitMs, rules }),
+    waitForPublish: publishWaiter({ settleMs, waitMs, url }),
   });
   if (result.failed.length) {
     for (const f of result.failed) console.error(`::error::${escapeCommandData(`"${f.id}" -> ${f.topic}: ${escapeInvisible(f.error)}`)}`);

@@ -97,11 +97,18 @@ Every value the scripts print in the Actions log is JSON-escaped and shortened, 
   that failed is retried by the next run. Editing an announcement that was already sent sends
   nothing; to notify again, add it under a new `id`.
 
-  **Before sending** it waits until the public `content.json` the app downloads
-  (`https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/content.json`, without a
-  cache-busting query, so the check sees the same CDN copy a phone does) lists every id about to
-  be sent, checking every 15 s for at most 6 minutes, so a tap on the notification finds the
-  announcement. If it is still not there after 6 minutes it logs a warning and sends anyway.
+  **Before sending** it first waits 5 minutes. `raw.githubusercontent.com` is many servers, and
+  each keeps its own copy of the file for 5 minutes (as each phone may); a query added to the
+  address does not get past that copy. After 5 minutes every copy made before the commit has run
+  out, so a tap on the notification finds the announcement. (On 2026-12-09, without this wait, the
+  notification went out 25 s after the commit and the server the phones in Italy read from still
+  had the older file for 3 more minutes.)
+
+  Then it checks the public `content.json` the app downloads
+  (`https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/content.json`) until it
+  lists every id about to be sent, every 15 s for at most 6 minutes. This check reads from one
+  server only, not the one a phone reads from, so it is a safety net and not the protection. If
+  the id is still not there after 6 minutes it logs a warning and sends anyway.
 
   **Failures**: each message is tried up to 3 times (network errors, HTTP 429 and 5xx). One
   failing message never stops the others; failures are listed at the end and the job fails, so
@@ -118,7 +125,9 @@ the iqamah keys described [below](#push-notifications-for-iqamah-changes)) kept 
 Actions cache. Each live run restores the newest copy, adds what it sent and saves a
 new copy (entries older than 180 days are dropped). Push jobs run one at a time across all
 commits, so two runs never use the ledger at once; if several pushes queue up, GitHub keeps only
-the newest waiting run, which sends everything the skipped ones would have.
+the newest waiting run, which sends everything the skipped ones would have. A run that queues
+behind another still makes its own 5-minute wait, so the second of two publishes made within
+5 minutes is notified up to about 10 minutes after it.
 
 **Cold start** (no ledger: the first run after this change, or the cache was evicted because no
 live run happened for 7 days): the announcements present in the commit before the push are
@@ -163,7 +172,8 @@ notification channel.
   ```
 
   Without `FCM_LEDGER_PATH` a local run is a cold start (see above). `NOW=2026-11-01T10:00:00Z`
-  overrides the clock; `PUBLISH_WAIT_MS=0` skips the wait for the public file.
+  overrides the clock; `PUBLISH_SETTLE_MS=0` skips the fixed 5-minute wait and
+  `PUBLISH_WAIT_MS=0` the check of the public file (a dry run makes neither).
 
 ### Sending an announcement
 
@@ -171,7 +181,7 @@ notification channel.
    text fields, `priority`, `starts_at`, `published_at` (set it to now) and `expires_at` (or
    `null`), plus `mosque_id` and `updated_at` like the other rows.
 2. Commit to `main` (directly or by merging a pull request). If it is active at that moment, the
-   notification goes out within a few minutes (after the public file shows it); check
+   notification goes out a little over 5 minutes later (see "Before sending" above); check
    **Actions > Content**.
 3. If validation fails, nothing is sent; fix the file and commit again, and the fixing commit
    sends it (as long as `published_at` is within the last 48 hours).
@@ -261,9 +271,9 @@ feature was added), the rules at the previous commit (`BEFORE_SHA`) are recorded
 so only what this push changed is announced. Without a usable previous commit, the current rules
 are recorded and nothing is sent.
 
-**Waiting for the public file.** Before sending, the job waits (as for announcements, up to
-6 minutes) until the public `content.json` shows each changed row with its new value, so a phone
-that opens the app on the notification already sees the new iqamah.
+**Waiting for the public file.** Before sending, the job waits as for announcements (5 minutes,
+then up to 6 more until the public `content.json` shows each changed row with its new value), so
+a phone that opens the app on the notification already sees the new iqamah.
 
 **Limits.**
 
