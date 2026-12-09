@@ -159,6 +159,26 @@
       ],
       "after_prayer": "asr",
       "sort": 9
+    },
+    {
+      "updated_at": "2026-12-09T20:02:13.366Z",
+      "id": "spiritual-gathering-for-sisters-titled-prayer",
+      "mosque_id": "azzaituna",
+      "kind": "lesson",
+      "topic_ar": "محاضرة للنساء بعنوان: \"الصلاة\"",
+      "topic_it": "Incontro spirituale dedicato alle Sorelle dal titolo: “la Preghiera”",
+      "topic_en": "Spiritual gathering for sisters, titled: “Prayer”",
+      "teacher_ar": "شيخ عبده",
+      "teacher_it": "Sheikh Abdo",
+      "teacher_en": "Sheikh Abdo",
+      "detail_ar": "يليها قراءة وتفسير من سورة المعارج",
+      "detail_it": "Segue lettura e spiegazione della sura Al-ma’ârij",
+      "detail_en": "Followed by a reading and explanation of Surah Al-Ma’ârij",
+      "starts_at": null,
+      "weekly_days": null,
+      "after_prayer": "asr",
+      "on_date": "2026-12-13",
+      "sort": 10
     }
   ],
   "announcements": [
