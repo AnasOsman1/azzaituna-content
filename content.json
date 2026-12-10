@@ -219,7 +219,7 @@
       "image_height": 1536
     },
     {
-      "updated_at": "2026-12-10T19:04:42.215Z",
+      "updated_at": "2026-12-10T19:05:22.426Z",
       "id": "winter-class-schedule",
       "mosque_id": "azzaituna",
       "title_ar": "جدول الحصص الدراسية الشتوي",
@@ -232,9 +232,9 @@
       "starts_at": "2026-10-31T15:30:00.000Z",
       "expires_at": null,
       "published_at": "2026-10-31T15:30:00.000Z",
-      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/winter-class-schedule.jpg",
-      "image_width": 1080,
-      "image_height": 1526
+      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/winter-class-schedule-51a03f84.jpg",
+      "image_width": 864,
+      "image_height": 1152
     },
     {
       "updated_at": "2026-11-01T14:49:21.000Z",
