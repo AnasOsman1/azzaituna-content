@@ -183,6 +183,24 @@
   ],
   "announcements": [
     {
+      "updated_at": "2026-12-14T20:51:48.100Z",
+      "id": "world-arabic-language-day",
+      "mosque_id": "azzaituna",
+      "title_ar": "اليوم العالمي للغة العربية",
+      "title_it": "Giornata mondiale della Lingua Araba",
+      "title_en": "World Arabic Language Day",
+      "body_ar": "في الحفل أنشط لتلاميذ مدرسة الزيتونة",
+      "body_it": "I personaggi della Cerimonia sono gli alluni di Azzaituna",
+      "body_en": "في الحفل أنشط لتلاميذ مدرسة الزيتونة",
+      "priority": "normal",
+      "starts_at": "2026-12-14T20:51:48.100Z",
+      "expires_at": null,
+      "published_at": "2026-12-14T20:51:48.100Z",
+      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/world-arabic-language-day-1495bbd3.jpg",
+      "image_width": 864,
+      "image_height": 1152
+    },
+    {
       "updated_at": "2026-12-09T20:46:56.504Z",
       "id": "announcement-20261209-1611",
       "mosque_id": "azzaituna",
