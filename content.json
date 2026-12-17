@@ -183,6 +183,24 @@
   ],
   "announcements": [
     {
+      "updated_at": "2026-12-17T16:56:31.118Z",
+      "id": "announcement-20261217-1656",
+      "mosque_id": "azzaituna",
+      "title_ar": "لقاء الشباب في سلسلة جديدة \"على خطى الصالحين\"",
+      "title_it": "I giovani si riuniscono per una nuova serie di incontri intitolata \"Sulle orme dei giusti\".",
+      "title_en": "لقاء الشباب في سلسلة جديدة \"على خطى الصالحين\"",
+      "body_ar": "تتواصل رحلة الشباب المسلمين في ترينتو مع أولى فعاليات سلسلة \"على خطى الصالحين\"، المخصصة لشخصية عائشة رضي الله عنها.\nسترافقنا الدكتورة نبراس بريغش، مدرسة اللغات والترجمة الفورية، في رحلة استكشافية لإحدى أهم الشخصيات في التاريخ الإسلامي، رمز العلم والإيمان والحكمة.",
+      "body_it": "Continua il percorso dei Giovani Musulmani di Trento con il primo appuntamento della serie *«Sulle orme dei giusti»* dedicato alla figura di *ʿĀʾisha (raḍiya Allāhu ʿanhā)*.\nAd accompagnarci sarà la dott.ssa Nibras Breigheche, docente di lingue, traduttrice e interprete, che guiderà alla scoperta di una delle più importanti della storia islamica, espio di conoscenza, fede e saggezza.",
+      "body_en": "تتواصل رحلة الشباب المسلمين في ترينتو مع أولى فعاليات سلسلة \"على خطى الصالحين\"، المخصصة لشخصية عائشة رضي الله عنها.\nسترافقنا الدكتورة نبراس بريغش، مدرسة اللغات والترجمة الفورية، في رحلة استكشافية لإحدى أهم الشخصيات في التاريخ الإسلامي، رمز العلم والإيمان والحكمة.",
+      "priority": "normal",
+      "starts_at": "2026-12-17T16:56:31.118Z",
+      "expires_at": null,
+      "published_at": "2026-12-17T16:56:31.118Z",
+      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/announcement-20261217-1656-e03f0ef7.jpg",
+      "image_width": 1254,
+      "image_height": 1254
+    },
+    {
       "updated_at": "2026-12-14T20:51:48.100Z",
       "id": "world-arabic-language-day",
       "mosque_id": "azzaituna",
