@@ -183,6 +183,24 @@
   ],
   "announcements": [
     {
+      "updated_at": "2026-12-22T07:41:12.586Z",
+      "id": "announcement-20261222-0741",
+      "mosque_id": "azzaituna",
+      "title_ar": "النشاط النسوي",
+      "title_it": "Incontro riservato alle Sorelle",
+      "title_en": "النشاط النسوي",
+      "body_ar": "محاضرة للنساء بعنوان «الصلاة»، مع قراءة وتفسير الجزء الثاني من سورة المعارج، يقدّمها الشيخ الدكتور عبده محمد الدغار. الأحد 27 ديسمبر 2026، بعد صلاة العصر مباشرة، في مقر المركز الثقافي الإسلامي الزيتونة: \nVia delle Ghiaie, 22/2 Trento.",
+      "body_it": "Sì terrà una conferenza per sorelle dal titolo \"La preghiera\", che includerà la lettura e l'interpretazione della seconda parte della Sura Al-Ma'arij. L'evento si terrà domenica 27 dicembre 2026, subito dopo la preghiera di Asr, presso il Centro Culturale Islamico di Al-Zaytuna:\nVia delle Ghiaie, 22/2 Trento.",
+      "body_en": "محاضرة للنساء بعنوان «الصلاة»، مع قراءة وتفسير الجزء الثاني من سورة المعارج، يقدّمها الشيخ الدكتور عبده محمد الدغار. الأحد 27 ديسمبر 2026، بعد صلاة العصر مباشرة، في مقر المركز الثقافي الإسلامي الزيتونة: \nVia delle Ghiaie, 22/2 Trento.",
+      "priority": "normal",
+      "starts_at": "2026-12-22T07:41:12.586Z",
+      "expires_at": null,
+      "published_at": "2026-12-22T07:41:12.586Z",
+      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/announcement-20261222-0741-c0f08e1f.jpg",
+      "image_width": 847,
+      "image_height": 1600
+    },
+    {
       "updated_at": "2026-12-17T16:56:31.118Z",
       "id": "announcement-20261217-1656",
       "mosque_id": "azzaituna",
