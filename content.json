@@ -183,6 +183,24 @@
   ],
   "announcements": [
     {
+      "updated_at": "2026-12-22T07:52:30.223Z",
+      "id": "announcement-20261222-0752",
+      "mosque_id": "azzaituna",
+      "title_ar": "عطلة نهاية السنة",
+      "title_it": "Vacanze di fine anno",
+      "title_en": "عطلة نهاية السنة",
+      "body_ar": "نحط علما لأولياء الأمور بأن مدرسة الزيتونة ستكون مغلقة بمناسبة عطلة نهاية السنة، على يعاد فتح أبوابها لإستقبال أبنائنا وبناتنا يوم السبت 16 يناير 2027",
+      "body_it": "Desideriamo informare i genitori che la scuola Azzaituna rimarrà chiusa per le vacanze di fine anno, e, riaprirà le sue porte per accogliere i nostri figli e le nostre figlie sabato 16 gennaio 2027.",
+      "body_en": "نحط علما لأولياء الأمور بأن مدرسة الزيتونة ستكون مغلقة بمناسبة عطلة نهاية السنة، على يعاد فتح أبوابها لإستقبال أبنائنا وبناتنا يوم السبت 16 يناير 2027",
+      "priority": "normal",
+      "starts_at": "2026-12-22T07:52:30.223Z",
+      "expires_at": null,
+      "published_at": "2026-12-22T07:52:30.223Z",
+      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/announcement-20261222-0752-06c6ce98.jpg",
+      "image_width": 1080,
+      "image_height": 1270
+    },
+    {
       "updated_at": "2026-12-22T07:41:12.586Z",
       "id": "announcement-20261222-0741",
       "mosque_id": "azzaituna",
