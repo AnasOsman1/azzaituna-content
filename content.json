@@ -183,6 +183,24 @@
   ],
   "announcements": [
     {
+      "updated_at": "2026-12-25T15:25:52.436Z",
+      "id": "announcement-20261225-1525",
+      "mosque_id": "azzaituna",
+      "title_ar": "دورة في أحكام التجويد",
+      "title_it": "Corso sulle regole del Tajweed",
+      "title_en": "دورة في أحكام التجويد",
+      "body_ar": "في الأيام ٢٦، ٢٧ ديسمبر و ٢ يناير",
+      "body_it": "Nei giorni 26, 27 dicembre e 2 gennaio",
+      "body_en": "في الأيام ٢٦، ٢٧ ديسمبر و ٢ يناير",
+      "priority": "normal",
+      "starts_at": "2026-12-25T15:25:52.436Z",
+      "expires_at": null,
+      "published_at": "2026-12-25T15:25:52.436Z",
+      "image_url": "https://raw.githubusercontent.com/AnasOsman1/azzaituna-content/main/images/announcement-20261225-1525-fba0034b.jpg",
+      "image_width": 864,
+      "image_height": 1152
+    },
+    {
       "updated_at": "2026-12-22T07:52:30.223Z",
       "id": "announcement-20261222-0752",
       "mosque_id": "azzaituna",
