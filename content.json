@@ -291,21 +291,6 @@
       "image_height": 1152
     },
     {
-      "updated_at": "2026-11-01T14:49:21.000Z",
-      "id": "thank-you-testers",
-      "mosque_id": "azzaituna",
-      "title_ar": "شكرًا لانضمامكم إلينا في تجربة التطبيق",
-      "title_it": "Grazie per aver provato l'app con noi",
-      "title_en": "Thank you for testing the app with us",
-      "body_ar": "تمكّنا بحمد الله من إكمال العدد المطلوب لاختبار التطبيق. جزاكم الله خيرًا، أبقوه على هواتفكم وواصلوا تجربته حتى ننشر النسخة المفتوحة للناس.",
-      "body_it": "Abbiamo raggiunto il numero di tester necessario, grazie a Dio. Tenete l'app sul telefono e continuate a provarla fino al lancio pubblico.",
-      "body_en": "We have reached the number of testers we needed, thank God. Please keep the app on your phone and keep testing until the public release.",
-      "priority": "normal",
-      "starts_at": "2026-10-30T16:10:00.000Z",
-      "expires_at": "2026-11-20T23:00:00.000Z",
-      "published_at": "2026-10-30T16:10:00.000Z"
-    },
-    {
       "updated_at": "2026-10-27T00:00:00.000Z",
       "id": "conference-names-of-allah",
       "mosque_id": "azzaituna",
